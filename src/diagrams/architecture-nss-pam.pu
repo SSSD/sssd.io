@@ -1,0 +1,70 @@
+@startuml
+' Sketch of the NSS and PAM communication drawn from SSSD Overview Part 4
+' (https://www.youtube.com/watch?v=oyMkEzUE8r4)
+
+title NSS lookup and PAM login
+
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam defaultTextAlignment center
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 18
+skinparam TitleFontSize 22
+
+node "Linux client" as client {
+  together {
+    component "Applications / libc" as libc #White
+    component "Login / PAM" as login #White
+  }
+
+  frame "SSSD" as sssd {
+    process "Monitor process\n(fork, supervise, restart)" as monitor #AliceBlue
+
+    together {
+      process "NSS responder\n(identity lookups)" as nss #HoneyDew
+      process "PAM responder\n(authentication & authorization)" as pam #HoneyDew
+    }
+
+    together {
+      database "ldb\n(on-disk cache)" as ldb #LightYellow
+      process "Data provider\n(backend)" as backend #PapayaWhip
+    }
+  }
+}
+
+cloud "Remote servers" as net {
+  together {
+    node "LDAP server" as ldap
+    node "Kerberos server" as krb
+  }
+}
+
+' Keep each tier on its own rank so the arrows have room.
+libc -[hidden]right- login
+nss -[hidden]right- pam
+ldb -[hidden]right- backend
+ldap -[hidden]right- krb
+monitor -[hidden]down- nss
+nss -[hidden]down- ldb
+pam -[hidden]down- backend
+
+libc <--> nss : user / group\nlookup
+login <--> pam : login
+
+monitor ..> pam
+monitor ..> nss
+monitor ..> backend
+
+nss <--> ldb : read, then\nre-read
+nss --> backend : ask for a\ncache update
+backend --> nss : update\nfinished
+backend --> ldb : write cache
+pam <--> ldb : read cached\ncredentials
+pam <--> backend : authenticate;\nrefresh cache\nwhen needed
+backend <--> ldap : identity
+backend <--> krb : authentication
+
+@enduml
