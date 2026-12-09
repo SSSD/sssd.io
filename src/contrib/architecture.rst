@@ -82,6 +82,22 @@ Tools
 
     Backend is the only component the writes to the local cache.
 
+Communication between the main processes
+*****************************************
+
+The component diagram above is the full map of SSSD. The diagram below shows
+only two paths: an identity lookup through the NSS responder and a login
+through the PAM responder. Dotted arrows mean the monitor starts and restarts
+those processes. Solid arrows are requests and cache updates.
+
+Client libraries, the in-memory cache, and the negative cache are left out of
+this diagram. They are described in the following sections. LDAP for identity
+and Kerberos for authentication is the common case drawn here, not every
+configured domain.
+
+.. uml:: ../diagrams/architecture-nss-pam.pu
+    :align: center
+
 Cache levels
 ************
 
