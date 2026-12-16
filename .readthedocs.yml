@@ -12,3 +12,7 @@ build:
   - plantuml
   tools:
     python: '3.11'
+  jobs:
+    # Full history: shallow clones blank last-updated dates.
+    post_checkout:
+      - git fetch --unshallow || true

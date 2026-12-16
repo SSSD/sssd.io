@@ -36,7 +36,7 @@ master_doc = 'contents'
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = [
-    'sphinx_gitstamp',
+    'sphinx_last_updated_by_git',
     'sphinx.ext.graphviz',
     'sphinxcontrib.plantuml',
     'sssd.io.directives.codetabs',
@@ -68,6 +68,7 @@ exclude_patterns = []
 #
 html_title = 'sssd.io'
 html_theme = 'sssd.io'
+html_last_updated_fmt = '%b %d, %Y'
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

@@ -7,7 +7,7 @@
     <main>
         <article>
             <aside class="last-update">
-                {%- if gitstamp %}This page was last updated on {{ gitstamp }}.{%- endif %}
+                {%- if last_updated %}This page was last updated on {{ last_updated }}.{%- endif %}
             </aside>
             {% if pagename.startswith(theme_design_page_path) %}
             <div class="admonition warning">
