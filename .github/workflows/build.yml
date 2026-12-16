@@ -5,6 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v2
+      with:
+        # Full history: shallow clones blank last-updated dates.
+        fetch-depth: 0
     - name: Install dependencies
       run: |
         sudo apt-get update -y
