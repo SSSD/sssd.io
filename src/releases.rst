@@ -12,6 +12,10 @@ SSSD Releases
 
 .. releases::
 
+    .. release:: sssd-2.13.3
+        :date: 2026-12-22
+        :download: https://github.com/SSSD/sssd/releases/tag/2.13.3
+
     .. release:: sssd-2.14.0-beta3
         :date: 2026-12-21
         :download: https://github.com/SSSD/sssd/releases/tag/2.14.0-beta3
