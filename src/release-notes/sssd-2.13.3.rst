@@ -21,6 +21,7 @@ Important fixes
 - `CVE-2026-127100 <https://nvd.nist.gov/vuln/detail/cve-2026-127100>`_ - NULL dereference via malformed JSON oauth2_code in PAM (CVSS 5.5)
 - `CVE-2026-149758 <https://nvd.nist.gov/vuln/detail/cve-2026-149758>`_ - NSS netgroup memory leak on failed setnetgrent (CVSS 3.3)
 - `CVE-2026-146566 <https://nvd.nist.gov/vuln/detail/cve-2026-146566>`_ - PAM v1 zero-length auth token not properly cleared (CVSS 5.5)
+- `CVE-2026-149757 <https://nvd.nist.gov/vuln/detail/cve-2026-149757>`_ - PAM zero-length string not properly handled (CVSS 5.5)
 - IdP provider initgroups results are now treated as authoritative, so revoked
   group members are correctly removed from the cache.
 
